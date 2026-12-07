@@ -1,4 +1,3 @@
-
 #!/usr/bin/env python3
 """Poisson distribution"""
 
@@ -36,4 +35,3 @@ class Poisson:
         numerator = (self.lambtha ** k) * (2.7182818285 ** -self.lambtha)
 
         return numerator / factorial
-
