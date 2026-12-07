@@ -48,28 +48,36 @@ class Normal:
 
     def cdf(self, x):
         """Calculate the CDF for a given x-value."""
+        z = (x - self.mean) / self.stddev
+
+        if z < -8:
+            return 0.0
+        if z > 8:
+            return 1.0
+
+        steps = 1000
+        lower = 0.0
+        upper = z
+        h = (upper - lower) / steps
+
+        total = self._standard_pdf(lower)
+        total += self._standard_pdf(upper)
+
+        for i in range(1, steps):
+            value = lower + i * h
+
+            if i % 2 == 0:
+                total += 2 * self._standard_pdf(value)
+            else:
+                total += 4 * self._standard_pdf(value)
+
+        integral = total * h / 3
+
+        return 0.5 + integral
+
+    def _standard_pdf(self, z):
+        """Calculate the standard normal PDF."""
         e = 2.7182818285
+        pi = 3.1415926536
 
-        z = (x - self.mean) / (self.stddev * (2 ** 0.5))
-        sign = 1
-
-        if z < 0:
-            sign = -1
-
-        z = abs(z)
-        t = 1 / (1 + 0.3275911 * z)
-
-        a1 = 0.254829592
-        a2 = -0.284496736
-        a3 = 1.421413741
-        a4 = -1.453152027
-        a5 = 1.061405429
-
-        erf = 1 - (
-            (((((a5 * t + a4) * t) + a3) * t + a2) * t + a1)
-            * t * (e ** (-z ** 2))
-        )
-
-        erf *= sign
-
-        return 0.5 * (1 + erf)
+        return (e ** (-0.5 * z ** 2)) / (2 * pi) ** 0.5
