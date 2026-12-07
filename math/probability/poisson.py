@@ -2,8 +2,6 @@
 #!/usr/bin/env python3
 """Poisson distribution"""
 
-import math
-
 
 class Poisson:
     """Represents a Poisson distribution."""
@@ -15,14 +13,11 @@ class Poisson:
             if lambtha <= 0:
                 raise ValueError("lambtha must be a positive value")
             self.lambtha = float(lambtha)
-
         else:
             if not isinstance(data, list):
                 raise TypeError("data must be a list")
-
             if len(data) < 2:
                 raise ValueError("data must contain multiple values")
-
             self.lambtha = sum(data) / len(data)
 
     def pmf(self, k):
@@ -34,7 +29,11 @@ class Poisson:
         if k < 0:
             return 0
 
-        lambtha = self.lambtha
+        factorial = 1
+        for i in range(1, k + 1):
+            factorial *= i
 
-        return (lambtha ** k * math.exp(-lambtha)) / math.factorial(k)
+        numerator = (self.lambtha ** k) * (2.7182818285 ** -self.lambtha)
+
+        return numerator / factorial
 
