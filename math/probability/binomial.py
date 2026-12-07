@@ -38,3 +38,31 @@ class Binomial:
             self.n = round(mean / self.p)
 
             self.p = mean / self.n
+
+    def pmf(self, k):
+        """Calculate the PMF for a given number of successes."""
+
+        if not isinstance(k, int):
+            k = int(k)
+
+        if k < 0 or k > self.n:
+            return 0
+
+        numerator = 1
+        for i in range(1, self.n + 1):
+            numerator *= i
+
+        denominator = 1
+        for i in range(1, k + 1):
+            denominator *= i
+
+        for i in range(1, self.n - k + 1):
+            denominator *= i
+
+        combination = numerator / denominator
+
+        return (
+            combination
+            * (self.p ** k)
+            * ((1 - self.p) ** (self.n - k))
+        )
