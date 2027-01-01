@@ -1,19 +1,19 @@
+
 #!/usr/bin/env python3
+"""Module for calculating the mean and covariance of a dataset."""
+
 import numpy as np
 
 
 def mean_cov(X):
-    """
-    Calculates the mean and covariance of a data set.
+    """Calculate the mean and covariance of a dataset.
 
     Args:
-        X: A numpy.ndarray of shape (n, d)
+        X: A 2D numpy.ndarray containing the dataset.
 
     Returns:
-        mean: A numpy.ndarray of shape (1, d)
-        cov: A numpy.ndarray of shape (d, d)
+        The mean and covariance matrix.
     """
-
     if not isinstance(X, np.ndarray) or X.ndim != 2:
         raise TypeError("X must be a 2D numpy.ndarray")
 
@@ -29,4 +29,3 @@ def mean_cov(X):
     cov = np.matmul(centered.T, centered) / (n - 1)
 
     return mean, cov
-
